@@ -1,5 +1,3 @@
-# clinical-trials-insights
-Why do clinical trials stop early? Analysis of 324K ClinicalTrials.gov trials (2010–2024): stop-reason classification, India trend, Tableau dashboard, and an XGBoost + SHAP model with a leakage check.
 # Why Clinical Trials Stop Early
 
 **An analysis of 324,000 interventional clinical trials (2010–2024) from ClinicalTrials.gov, covering where trials happen, why they stop, and whether we can predict which ones will.**
@@ -19,7 +17,7 @@ Why do clinical trials stop early? Analysis of 324K ClinicalTrials.gov trials (2
 4. **India's share of trials fell by more than half after 2013.** It went from ~2.0% (2010) to 0.85% (2015), following the Supreme Court of India's 2013 tightening of clinical trial rules, and has since recovered to ~1.1%.
 5. **Trials can be flagged as at-risk at registration.** The final model identifies terminations at **1.85× the random baseline**, using only information available on day one.
 
-![Dashboard overview](images/charts_overview.png)
+![Dashboard overview](charts_overview.png)
 
 ---
 
@@ -44,8 +42,8 @@ Paginated the API (1,000 studies per request) and flattened the nested JSON into
 - Calculated stop rates on **finished trials only**, so trials still running don't dilute the rate
 - **Classified free-text stop reasons** into 12 categories with keyword rules, refined over several rounds until only ~11% stayed unclassified
 
-![Why trials stop](images/charts_stop_reasons.png)
-![Stop reasons by sponsor](images/chart_stop_reasons_heatmap.png)
+![Why trials stop](charts_stop_reasons.png)
+![Stop reasons by sponsor](chart_stop_reasons_heatmap.png)
 
 ### 3. Modelling (`03_model.ipynb`)
 **Question:** at registration, can we predict whether a trial will be terminated?
@@ -69,7 +67,7 @@ The initial XGBoost leaned heavily on the number of sites. Investigation showed 
 
 Training was restricted to trials that started in 2010–2019, so long-running recent trials (not yet finished) don't bias the outcome.
 
-![Precision-recall curve](images/chart_pr_curve.png)
+![Precision-recall curve](chart_pr_curve.png)
 
 #### What drives termination (SHAP)
 | Raises risk ↑ | Lowers risk ↓ |
@@ -80,7 +78,7 @@ Training was restricted to trials that started in 2010–2019, so long-running r
 | Industry sponsor | Single-site trials |
 | Large, multi-country trials | |
 
-![SHAP summary](images/chart_shap_final.png)
+![SHAP summary](chart_shap_final.png)
 
 ---
 
@@ -105,11 +103,10 @@ Python · pandas · DuckDB · scikit-learn · XGBoost · SHAP · matplotlib/seab
 ## Repository structure
 ```
 clinical-trials-insights/
-├── notebooks/
-│   ├── 01_download.ipynb
-│   ├── 02_clean_analysis.ipynb
-│   └── 03_model.ipynb
-├── images/          # charts used in this README
+├── 01_download.ipynb         # pull all studies from the API
+├── 02_clean_analysis.ipynb   # cleaning, analysis, stop-reason buckets
+├── 03_model.ipynb            # XGBoost model, leakage check, SHAP
+├── *.png                     # charts used in this README
 └── README.md
 ```
 Data is not included (≈600K records). Re-run `01_download.ipynb` to fetch it.
