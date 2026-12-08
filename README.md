@@ -113,5 +113,5 @@ Data is not included (≈600K records). Re-run `01_download.ipynb` to fetch it.
 
 ---
 
-**Author:** Rashmi Ananda Selvam, biomedical engineer turned healthcare data scientist
+**Author:** Rashmi Ananda Selvam
 [GitHub](https://github.com/rashmiaselvam)
